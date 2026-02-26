@@ -24,3 +24,14 @@ def complete_task(tasks: list[Task], title: str) -> bool:
             task.done = True
             return True
     return False
+
+
+def get_pending_tasks(tasks: list[Task]) -> list[Task]:
+    """Return undone tasks sorted by priority (highest first, i.e. 1 before 3)."""
+    return sorted([t for t in tasks if not t.done], key=lambda t: t.priority)
+
+
+def search_tasks(tasks: list[Task], query: str) -> list[Task]:
+    """Return tasks whose title contains the query (case-insensitive)."""
+    query_lower = query.lower()
+    return [t for t in tasks if query_lower in t.title.lower()]
